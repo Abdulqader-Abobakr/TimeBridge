@@ -1,0 +1,9 @@
+function e(e,t,n){let r=e;e.startsWith(`data:image/jpeg`)||(r=e);let i=r.split(`,`)[1]||``,a=atob(i),o=new Uint8Array(a.length);for(let e=0;e<a.length;e++)o[e]=a.charCodeAt(e);return o}var t=class{pageWidth;pageHeight;imageDataUrl=null;imgW=0;imgH=0;constructor(e){Array.isArray(e?.format)?(this.pageWidth=Math.round(e.format[0]),this.pageHeight=Math.round(e.format[1])):(this.pageWidth=842,this.pageHeight=595)}addImage(e,t,n,r,i,a){this.imageDataUrl=e,this.imgW=Math.round(i||this.pageWidth),this.imgH=Math.round(a||this.pageHeight)}save(t){if(!this.imageDataUrl)return;let n=this.imageDataUrl;this.imageDataUrl.startsWith(`data:image/png`)&&(n=this.imageDataUrl);let r=e(n,this.imgW,this.imgH),i=this.pageWidth,a=this.pageHeight,o=new TextEncoder,s=[],c=[],l=0,u=e=>{let t=o.encode(e);s.push(t),l+=t.length},d=e=>{s.push(e),l+=e.length},f=e=>{c[e]=l,u(`${e} 0 obj\n`)},p=()=>{u(`
+endobj
+`)};u(`%PDF-1.4
+%ÿÿÿÿ
+`),f(1),u(`<< /Type /Catalog /Pages 2 0 R >>`),p(),f(2),u(`<< /Type /Pages /Kids [3 0 R] /Count 1 >>`),p(),f(3),u(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${i} ${a}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`),p(),f(4),u(`<< /Type /XObject /Subtype /Image /Width ${this.imgW} /Height ${this.imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${r.length} >>\nstream\n`),d(r),u(`
+endstream`),p();let m=`q\n${i} 0 0 ${a} 0 0 cm\n/Im0 Do\nQ\n`,h=o.encode(m);f(5),u(`<< /Length ${h.length} >>\nstream\n`),d(h),u(`endstream`),p();let g=l;u(`xref
+0 6
+0000000000 65535 f 
+`);for(let e=1;e<=5;e++)u(`${String(c[e]).padStart(10,`0`)} 00000 n \n`);u(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${g}\n%%EOF`);let _=new Blob(s,{type:`application/pdf`}),v=URL.createObjectURL(_),y=document.createElement(`a`);y.href=v,y.setAttribute(`download`,t),document.body.appendChild(y),y.click(),document.body.removeChild(y),URL.revokeObjectURL(v)}};export{t as jsPDF};
